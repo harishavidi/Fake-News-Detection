@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News Detection</title>
+<style>
+    :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --accent: #6366f1;
+        --fake: #ef4444;
+        --real: #22c55e;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+    .container {
+        width: 100%;
+        max-width: 720px;
+    }
+    h1 {
+        text-align: center;
+        font-size: 1.9rem;
+        margin-bottom: 4px;
+    }
+    p.subtitle {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 0;
+        margin-bottom: 28px;
+    }
+    .card {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    textarea {
+        width: 100%;
+        min-height: 180px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        color: var(--text);
+        padding: 14px;
+        font-size: 1rem;
+        resize: vertical;
+    }
+    textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+    .btn {
+        margin-top: 16px;
+        width: 100%;
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+    .btn:hover { background: #4f46e5; }
+    .result {
+        margin-top: 24px;
+        padding: 18px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+    .result.real { background: rgba(34,197,94,0.12); color: var(--real); border: 1px solid var(--real); }
+    .result.fake { background: rgba(239,68,68,0.12); color: var(--fake); border: 1px solid var(--fake); }
+    .confidence {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--muted);
+        margin-top: 6px;
+    }
+    .error {
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 10px;
+        background: rgba(239,68,68,0.12);
+        border: 1px solid var(--fake);
+        color: var(--fake);
+        font-size: 0.95rem;
+    }
+    footer {
+        text-align: center;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.85rem;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>📰 Fake News Detection</h1>
+    <p class="subtitle">Paste a news article below and let the model classify it as Fake or Real.</p>
+
+    <div class="card">
+        <form method="POST" action="/predict">
+            <textarea name="news_text" placeholder="Paste the news article title and/or text here...">{{ news_text }}</textarea>
+            <button class="btn" type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+        <div class="result {{ 'real' if result.label == 'Real' else 'fake' }}">
+            {{ '✅ Real News' if result.label == 'Real' else '🚫 Fake News' }}
+            {% if result.confidence %}
+            <span class="confidence">Confidence: {{ '%.1f' % (result.confidence * 100) }}%</span>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+
+    <footer>Built with Python, scikit-learn, NLTK &amp; Flask</footer>
+</div>
+</body>
+</html>

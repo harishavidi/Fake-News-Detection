@@ -1,0 +1,29 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Dataset (large files - download separately)
+dataset/Fake.csv
+dataset/True.csv
+dataset/processed.csv
+
+# Trained models (large binary files - regenerate via train.py)
+models/*.pkl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Flask
+instance/
+*.log
